@@ -21,8 +21,8 @@ classifiers = [
   "Topic :: Multimedia :: Video",
   "Typing :: Typed",
 ]
-# filmstills below 0.2: tools.py sets the User-Agent through a private attribute of the client.
-dependencies = ["filmstills>=0.1.0,<0.2", "langchain-core>=1.4.7,<2"]
+# filmstills from 0.2.0: it takes user_agent, and its errors never show the API key.
+dependencies = ["filmstills>=0.2.0,<0.3", "langchain-core>=1.4.7,<2"]
 
 [project.urls]
 Homepage = "https://filmstills.io/api"

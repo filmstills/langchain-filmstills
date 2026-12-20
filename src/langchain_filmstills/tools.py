@@ -7,7 +7,6 @@ from collections.abc import Callable
 from typing import Any, Literal
 
 from filmstills import AsyncFilmstills, ClipError, Filmstills, FilmstillsError, types
-from filmstills import __version__ as client_version
 from langchain_core.tools import ArgsSchema, BaseTool, ToolException
 from langchain_core.utils import secret_from_env
 from pydantic import BaseModel, Field, SecretStr, ValidationError
@@ -16,7 +15,7 @@ from langchain_filmstills import _format
 from langchain_filmstills._version import __version__
 
 BASE_URL = "https://filmstills.io/api/v1"
-USER_AGENT = f"langchain-filmstills/{__version__} filmstills-py/{client_version}"
+USER_AGENT = f"langchain-filmstills/{__version__}"
 NOTHING = "No shots found. Describe one frame in simpler words, or use fewer filters."
 
 api_key_from_env = secret_from_env(
@@ -60,8 +59,9 @@ class FilmstillsTool(BaseTool):
     def _run(self, first: str | None = None, /, **arguments: Any) -> tuple[str, Any]:
         try:
             # A client per call: nothing to close, and async calls do not depend on one event loop.
-            with Filmstills(self._key(), base_url=self.base_url) as client:
-                client._http.headers["User-Agent"] = USER_AGENT
+            with Filmstills(
+                self.api_key.get_secret_value(), base_url=self.base_url, user_agent=USER_AGENT
+            ) as client:
                 answer = self._request(client, **self._arguments(first, arguments))
             return self._text(answer), answer
         except (FilmstillsError, ValueError) as error:
@@ -69,21 +69,13 @@ class FilmstillsTool(BaseTool):
 
     async def _arun(self, first: str | None = None, /, **arguments: Any) -> tuple[str, Any]:
         try:
-            async with AsyncFilmstills(self._key(), base_url=self.base_url) as client:
-                client._http.headers["User-Agent"] = USER_AGENT
+            async with AsyncFilmstills(
+                self.api_key.get_secret_value(), base_url=self.base_url, user_agent=USER_AGENT
+            ) as client:
                 answer = await self._arequest(client, **self._arguments(first, arguments))
             return self._text(answer), answer
         except (FilmstillsError, ValueError) as error:
             raise self._refusal(error) from error
-
-    def _key(self) -> str:
-        """The key, fit for a header: the error about a bad header would show it to the model."""
-        key = self.api_key.get_secret_value().strip()
-        if not (key.isascii() and key.isprintable()):
-            raise ToolException(
-                "The filmstills API key has characters that no key has. Check FILMSTILLS_API_KEY."
-            )
-        return key
 
     def _arguments(self, first: str | None, arguments: dict[str, Any]) -> dict[str, Any]:
         """tool.invoke("text") comes as one string without a name: it is the first argument."""

@@ -231,9 +231,16 @@ def test_the_key_stays_secret(api: Api) -> None:
         assert KEY not in repr(tool) + str(tool) + tool.model_dump_json(
             exclude={"args_schema", "handle_validation_error"}
         )
-    for key in (f"{KEY}\n", f"fs_{KEY}\nx", f"{KEY}…"):  # an invalid header: httpx names it in its error
-        text = FilmstillsSearch(api_key=SecretStr(key), base_url=api.url).invoke({"query": "neon rain"})
-        assert KEY not in text
+    for key in (f"fs_{KEY}\nx", f"{KEY}…"):  # an invalid header: httpx would name it in its error
+        tool = FilmstillsSearch(api_key=SecretStr(key), base_url=api.url)
+        for text in (tool.invoke({"query": "neon"}), asyncio.run(tool.ainvoke({"query": "neon"}))):
+            assert "API key has characters" in text and KEY not in text
+    assert api.requests == []
+
+
+def test_space_around_the_key_is_removed(api: Api) -> None:
+    api.answer(FOUND)
+    FilmstillsSearch(api_key=SecretStr(f"{KEY}\n"), base_url=api.url).invoke({"query": "neon rain"})
     assert api.requests[0]["headers"]["Authorization"] == f"Bearer {KEY}"
 
 
