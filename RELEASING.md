@@ -12,11 +12,3 @@ A release is needed when the tools change, or when the API gets something worth 
 3. Merge to `main`, then push the tag: `git tag v0.1.0 && git push origin v0.1.0`.
 
 GitHub Actions runs the tests and publishes to PyPI. There is no token: PyPI trusts the workflow `publish.yml` with the environment `pypi` ([trusted publishing](https://docs.pypi.org/trusted-publishers/)).
-
-## Before the first release
-
-1. Create the public repository `filmstills/langchain-filmstills` on GitHub and push `main`.
-2. In its Settings → Environments create the environment `pypi`.
-3. On [PyPI → Publishing](https://pypi.org/manage/account/publishing/) add a pending publisher for GitHub: project `langchain-filmstills`, owner `filmstills`, repository `langchain-filmstills`, workflow `publish.yml`, environment `pypi`.
-4. Push the tag `v0.1.0`.
-5. When the package is on PyPI, file the LangChain listing: the text is in [docs/langchain-listing.md](docs/langchain-listing.md).
