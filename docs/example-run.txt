@@ -1,0 +1,44 @@
+A recorded run of a LangChain agent with the filmstills tools, unedited.
+
+THE CHAT MODEL IS A FAKE ONE. It is LangChain's GenericFakeChatModel: the tool calls and the final answer were
+written in advance, no language model chose or worded them. The agent loop (create_agent), the tools and their
+HTTP requests are real. The server was a local copy of filmstills.io with a small set of sample data, so the
+links lead to localhost and the matches say nothing about the search on filmstills.io.
+
+Python 3.14.11, langchain-filmstills 0.1.0, filmstills 0.1.0, langchain 1.7.0, langchain-core 1.9.5, langgraph 1.3.5
+
+USER
+Find two neon night shots, and a clip of the line 'you are special' from Blade Runner 2049.
+
+FAKE MODEL calls filmstills_search
+{"query": "neon rain at night", "light": "low_key", "limit": 2}
+
+TOOL ANSWER (filmstills_search, status: success)
+1. Blade Runner 2049 (2017), dir. Denis Villeneuve, DP Roger Deakins [blade-runner-2049-2017] 01:29:53 | closeup, low_key, 2.39:1, brown/orange, 0 faces
+   id: 0YP57RCYBVN5SXS5AA819X9YP9 | http://localhost:8095/frame/0YP57RCYBVN5SXS5AA819X9YP9
+2. Blade Runner 2049 (2017), dir. Denis Villeneuve, DP Roger Deakins [blade-runner-2049-2017] 01:51:06 | medium, low_key, 2.39:1, 5 faces
+   id: 8ZJAE4PGAMHX9GYDGFMQ2CBSAH | http://localhost:8095/frame/8ZJAE4PGAMHX9GYDGFMQ2CBSAH
+Next page: the same call with cursor=eyJvIjoyfQ==
+
+FAKE MODEL calls filmstills_search_dialogue
+{"query": "you are special", "film": "blade-runer-2049", "limit": 1}
+
+TOOL ANSWER (filmstills_search_dialogue, status: error)
+film_not_found: No film with this slug or id.
+
+FAKE MODEL calls filmstills_search_dialogue
+{"query": "you are special", "film": "blade-runner-2049-2017", "limit": 1}
+
+TOOL ANSWER (filmstills_search_dialogue, status: success)
+1. "I always told you, you're special." | Blade Runner 2049 (2017), dir. Denis Villeneuve, DP Roger Deakins [blade-runner-2049-2017] 00:49:41 | time: 2981.4, end: 2984
+   id: AESCYBD2SARP79FC22M7RXKTKF | http://localhost:8095/frame/AESCYBD2SARP79FC22M7RXKTKF
+
+FAKE MODEL calls filmstills_get_clip
+{"id": "AESCYBD2SARP79FC22M7RXKTKF", "time": 2981.4, "end": 2984}
+
+TOOL ANSWER (filmstills_get_clip, status: success)
+Clip mp4, 6 s, with sound, works until 2026-12-20T03:29:43Z, no login needed:
+http://localhost:8095/c/clp_AESCYBD2SARP79FC22M7RXKTKF_mp4_29797-29857_a.mp4?download=blade-runner-2049-2017-01-09-58&expires=1797737383&signature=e933c19100e562c6a7929a2e0929557967cc7947dd1929bdab320ae91b90f8aa
+
+FAKE MODEL, final answer
+I found two dark neon shots from Blade Runner 2049 (01:29:53 and 01:51:06), and the line "I always told you, you're special." at 00:49:41, with a clip of it. The links are above.

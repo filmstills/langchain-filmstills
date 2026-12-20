@@ -6,7 +6,7 @@ LangChain tools for [filmstills](https://filmstills.io/?utm_source=langchain): a
 pip install langchain-filmstills
 ```
 
-Python 3.11 or newer, LangChain 1.x. Create an API key at [filmstills.io/account/api](https://filmstills.io/account/api?utm_source=langchain); the free plan includes the API.
+Python 3.11 or newer, LangChain 1.x (`langchain-core` 1.4.7 or newer). Create an API key at [filmstills.io/account/api](https://filmstills.io/account/api?utm_source=langchain); the free plan includes the API.
 
 ## Quick start
 
