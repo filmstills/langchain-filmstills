@@ -1,0 +1,6 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "filmstills LangChain",
+  "description": "LangChain tools for filmstills: search shots from real films by description, image or line of dialogue, with images and video clips of the shots.",
+  "excludeFiles": ["CHANGELOG.md", "RELEASING.md", "langchain-listing.md"]
+}

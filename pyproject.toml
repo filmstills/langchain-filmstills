@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-filmstills"
+dynamic = ["version"]
+description = "LangChain tools for filmstills: search shots from real films by description, image or line of dialogue, get images and clips."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "filmstills", email = "dev@filmstills.io" }]
+keywords = ["langchain", "film", "stills", "cinematography", "reference", "movie", "shots", "image search", "agent", "tools"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Multimedia :: Video",
+  "Typing :: Typed",
+]
+# filmstills below 0.2: tools.py sets the User-Agent through a private attribute of the client.
+dependencies = ["filmstills>=0.1.0,<0.2", "langchain-core>=1.4.7,<2"]
+
+[project.urls]
+Homepage = "https://filmstills.io/api"
+Documentation = "https://github.com/filmstills/langchain-filmstills#readme"
+Repository = "https://github.com/filmstills/langchain-filmstills"
+Changelog = "https://github.com/filmstills/langchain-filmstills/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["langchain>=1,<2", "langchain-tests>=1.2,<2", "pytest>=9", "pytest-asyncio>=1.3", "mypy>=1.11", "ruff>=0.6", "build>=1.2"]
+
+[tool.hatch.version]
+path = "src/langchain_filmstills/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_filmstills"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"] # the formatter keeps lines short
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit_tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
