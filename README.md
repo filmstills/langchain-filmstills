@@ -1,6 +1,6 @@
 # filmstills for LangChain
 
-LangChain tools for [filmstills](https://filmstills.io/?utm_source=langchain): an agent searches reference shots from real films by description, by image or by a line of dialogue, and gets stills and short clips.
+LangChain tools for [filmstills](https://filmstills.io/integrations/langchain?utm_source=langchain): an agent searches reference shots from real films by description, by image or by a line of dialogue, and gets stills and short clips.
 
 ```bash
 pip install langchain-filmstills
