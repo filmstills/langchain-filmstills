@@ -21,8 +21,8 @@ classifiers = [
   "Topic :: Multimedia :: Video",
   "Typing :: Typed",
 ]
-# filmstills from 0.2.0: it takes user_agent, and its errors never show the API key.
-dependencies = ["filmstills>=0.2.0,<0.3", "langchain-core>=1.4.7,<2"]
+# filmstills from 0.2.2: search takes actor.
+dependencies = ["filmstills>=0.2.2,<0.3", "langchain-core>=1.4.7,<2"]
 
 [project.urls]
 Homepage = "https://filmstills.io/integrations/langchain"

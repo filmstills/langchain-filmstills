@@ -132,6 +132,11 @@ class ImageUrl(BaseModel):
 
 # The fields of the last base come first: what is required, then the filters.
 class SearchInput(Filters, Description):
+    actor: str | None = Field(
+        None,
+        description='Only shots with this actor: a name or a slug, like "ryan-gosling". Works on the Pro x10 '
+        "plan only; if the answer is actor_filter_not_in_plan, repeat the call without it.",
+    )
     limit: int = Field(10, description="How many shots, 1-60.")
     cursor: str | None = Field(None, description="Cursor of the next page, from the previous answer.")
 
